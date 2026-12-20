@@ -1,35 +1,52 @@
+# Customer Intelligence & Churn Prediction Platform
 
-# Customer Churn Intelligence Platform
+An end-to-end Machine Learning project that predicts customer churn, identifies high-risk customers, and supports data-driven customer retention strategies.
 
-An end-to-end Machine Learning project that predicts customer churn,
-segments customers by risk, explains model predictions, and provides
-an interactive Streamlit dashboard.
+<p align="center">
+  <a href="https://customer-churn-intelligence-platform-lrhwccqzheaknjfn6xjd5s.streamlit.app/">
+    <strong>🚀 Live Interactive Dashboard</strong>
+  </a>
+</p>
 
 ## Project Overview
 
-This project uses the IBM Telco Customer Churn dataset to identify
-customers who are likely to discontinue their services.
+Customer churn is a major challenge for subscription-based businesses. Losing customers can reduce recurring revenue and increase customer acquisition costs.
 
-The platform combines machine learning, explainable AI, customer
-risk segmentation, and business recommendations.
+This project uses machine learning to identify customers associated with higher churn risk and translates predictions into actionable retention insights through an interactive dashboard.
 
-## Key Features
+## Business Objectives
 
-- Data cleaning and exploratory data analysis
-- Feature engineering
-- Multiple machine learning model comparison
-- XGBoost churn prediction
-- Threshold optimization
-- SHAP model explainability
-- Customer-level churn probability scoring
-- Low, Medium, and High risk segmentation
-- Interactive Streamlit dashboard
-- Numeric Customer ID search
-- CSV export functionality
+- Identify customers at risk of churn.
+- Analyze customer behavior and churn patterns.
+- Prioritize retention activities using customer risk categories.
+- Explain important prediction patterns using SHAP.
+- Provide an interactive customer intelligence dashboard.
+
+## Dataset
+
+- IBM Telco Customer Churn dataset
+- 7,043 customer records
+- 21 original dataset features
+- Binary target: Churn (Yes/No)
+
+## Machine Learning Workflow
+
+1. Data cleaning and preprocessing
+2. Exploratory Data Analysis
+3. Feature engineering
+4. Train-test split and preprocessing pipeline
+5. Model comparison
+6. XGBoost feature optimization
+7. Classification threshold optimization
+8. Model evaluation
+9. SHAP explainability
+10. Customer risk scoring
 
 ## Model Performance
 
-Final Reduced-Feature XGBoost Model:
+**Selected Model:** Reduced-feature XGBoost
+
+**Classification Threshold:** 0.16
 
 | Metric | Score |
 |---|---:|
@@ -41,43 +58,54 @@ Final Reduced-Feature XGBoost Model:
 | ROC-AUC | 84.14% |
 | PR-AUC | 65.61% |
 
-Classification threshold: 0.16
+The model prioritizes recall to identify a larger proportion of customers who actually churned.
 
-Note: The test dataset was used during earlier model comparison
-and candidate selection. Therefore, these results should not be
-considered a completely independent final evaluation.
+## Explainable AI — SHAP
 
-## Dashboard
+SHAP was used to investigate feature contributions to model predictions.
 
-The dashboard provides customer risk analysis for 7,043 customers.
+Important patterns included:
+- Contract type
+- Customer tenure
+- Monthly charges
+- Online security
+- Technical support
 
-Risk categories:
-- Low Risk
-- Medium Risk
-- High Risk
+These are model associations and should not be interpreted as causal relationships.
 
-It also provides customer search, individual customer profiles,
-risk filters, and downloadable CSV reports.
+## Interactive Dashboard Features
+
+- Customer risk distribution
+- Average churn probability analysis
+- Low, Medium, and High Risk segmentation
+- Numeric and full Customer ID search
+- Customer-level intelligence profiles
+- Recommended retention actions
+- Filtered customer report export (CSV)
+
+## Risk-Based Retention Strategy
+
+| Risk Category | Recommended Action |
+|---|---|
+| Low Risk | Regular customer engagement |
+| Medium Risk | Proactive retention campaign |
+| High Risk | Priority human-reviewed retention intervention |
 
 ## Technology Stack
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- XGBoost
-- SHAP
-- Matplotlib
-- Seaborn
-- Streamlit
-- Joblib
+Python · Pandas · NumPy · Scikit-learn · XGBoost · SHAP · Plotly · Streamlit · GitHub
 
-## Project Files
+## Project Structure
 
-- app.py - Streamlit dashboard
-- final_reduced_model.joblib - Trained reduced-feature model
-- customer_churn_dashboard_data.csv - Customer scoring data
-- requirements.txt - Python dependencies
+```text
+customer-churn-intelligence-platform/
+│
+├── app.py
+├── final_reduced_model.joblib
+├── customer_churn_dashboard_data.csv
+├── requirements.txt
+└── README.md
+```
 
 ## Run Locally
 
@@ -87,3 +115,34 @@ Clone the repository:
 git clone https://github.com/Mangesh127611/customer-churn-intelligence-platform.git
 cd customer-churn-intelligence-platform
 ```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the dashboard:
+
+```bash
+streamlit run app.py
+```
+
+## Limitations & Validation
+
+The test dataset was used during earlier model comparison and candidate selection. Therefore, reported test performance should not be interpreted as a completely independent final evaluation.
+
+The dashboard contains predictions for historical training observations as well as test observations. Training-observation scores are in-sample predictions, not independent future forecasts.
+
+Further validation should use an untouched holdout dataset, repeated stratified cross-validation, or new customer data.
+
+Predictions should support business judgment rather than replace it.
+
+## Project Links
+
+- **Live Dashboard:** https://customer-churn-intelligence-platform-lrhwccqzheaknjfn6xjd5s.streamlit.app/
+- **GitHub Repository:** https://github.com/Mangesh127611/customer-churn-intelligence-platform
+
+---
+
+**Developed as an end-to-end Data Science and Machine Learning portfolio project.**
