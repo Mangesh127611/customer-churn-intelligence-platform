@@ -176,11 +176,24 @@ st.sidebar.caption("Environment: Portfolio demonstration")
 filtered = df[df["Risk_Category"].isin(selected_risks)].copy()
 
 if search_id.strip():
-    filtered = filtered[
-        filtered["customerID"].str.contains(
-            search_id.strip(), case=False, na=False
-        )
-    ]
+    search_value = search_id.strip()
+
+    if search_value.isdigit():
+        filtered = filtered[
+            filtered["customerID"].str.match(
+                "^" + search_value + r"-",
+                na=False
+            )
+        ]
+    else:
+        filtered = filtered[
+            filtered["customerID"].str.contains(
+                search_value,
+                case=False,
+                na=False,
+                regex=False
+            )
+        ]
 
 # ---------- HEADER ----------
 st.markdown("""
